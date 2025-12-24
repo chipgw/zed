@@ -968,157 +968,89 @@ fn box_prefixes() -> Vec<BoxStylePrefix> {
     ]
 }
 
+// Fibonacci spacing scale: 0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377...
+// Each step is the sum of the two previous steps, approaching the golden ratio.
 fn box_style_suffixes() -> Vec<BoxStyleSuffix> {
     vec![
         BoxStyleSuffix {
             suffix: "0",
             length_tokens: quote! { px(0.) },
-            doc_string_suffix: "0px",
-        },
-        BoxStyleSuffix {
-            suffix: "0p5",
-            length_tokens: quote! { rems(0.125) },
-            doc_string_suffix: "2px (0.125rem)",
+            doc_string_suffix: "0px (fib 0)",
         },
         BoxStyleSuffix {
             suffix: "1",
-            length_tokens: quote! { rems(0.25) },
-            doc_string_suffix: "4px (0.25rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "1p5",
-            length_tokens: quote! { rems(0.375) },
-            doc_string_suffix: "6px (0.375rem)",
+            length_tokens: quote! { px(1.) },
+            doc_string_suffix: "1px (fib 1)",
         },
         BoxStyleSuffix {
             suffix: "2",
-            length_tokens: quote! { rems(0.5) },
-            doc_string_suffix: "8px (0.5rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "2p5",
-            length_tokens: quote! { rems(0.625) },
-            doc_string_suffix: "10px (0.625rem)",
+            length_tokens: quote! { px(2.) },
+            doc_string_suffix: "2px (fib 3)",
         },
         BoxStyleSuffix {
             suffix: "3",
-            length_tokens: quote! { rems(0.75) },
-            doc_string_suffix: "12px (0.75rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "3p5",
-            length_tokens: quote! { rems(0.875) },
-            doc_string_suffix: "14px (0.875rem)",
+            length_tokens: quote! { px(3.) },
+            doc_string_suffix: "3px (fib 4)",
         },
         BoxStyleSuffix {
             suffix: "4",
-            length_tokens: quote! { rems(1.) },
-            doc_string_suffix: "16px (1rem)",
+            length_tokens: quote! { px(5.) },
+            doc_string_suffix: "5px (fib 5)",
         },
         BoxStyleSuffix {
             suffix: "5",
-            length_tokens: quote! { rems(1.25) },
-            doc_string_suffix: "20px (1.25rem)",
+            length_tokens: quote! { px(8.) },
+            doc_string_suffix: "8px (fib 6)",
         },
         BoxStyleSuffix {
             suffix: "6",
-            length_tokens: quote! { rems(1.5) },
-            doc_string_suffix: "24px (1.5rem)",
+            length_tokens: quote! { px(13.) },
+            doc_string_suffix: "13px (fib 7)",
         },
         BoxStyleSuffix {
             suffix: "7",
-            length_tokens: quote! { rems(1.75) },
-            doc_string_suffix: "28px (1.75rem)",
+            length_tokens: quote! { px(21.) },
+            doc_string_suffix: "21px (fib 8)",
         },
         BoxStyleSuffix {
             suffix: "8",
-            length_tokens: quote! { rems(2.0) },
-            doc_string_suffix: "32px (2rem)",
+            length_tokens: quote! { px(34.) },
+            doc_string_suffix: "34px (fib 9)",
         },
         BoxStyleSuffix {
             suffix: "9",
-            length_tokens: quote! { rems(2.25) },
-            doc_string_suffix: "36px (2.25rem)",
+            length_tokens: quote! { px(55.) },
+            doc_string_suffix: "55px (fib 10)",
         },
         BoxStyleSuffix {
             suffix: "10",
-            length_tokens: quote! { rems(2.5) },
-            doc_string_suffix: "40px (2.5rem)",
+            length_tokens: quote! { px(89.) },
+            doc_string_suffix: "89px (fib 11)",
         },
         BoxStyleSuffix {
             suffix: "11",
-            length_tokens: quote! { rems(2.75) },
-            doc_string_suffix: "44px (2.75rem)",
+            length_tokens: quote! { px(144.) },
+            doc_string_suffix: "144px (fib 12)",
         },
         BoxStyleSuffix {
             suffix: "12",
-            length_tokens: quote! { rems(3.) },
-            doc_string_suffix: "48px (3rem)",
+            length_tokens: quote! { px(233.) },
+            doc_string_suffix: "233px (fib 13)",
         },
         BoxStyleSuffix {
             suffix: "16",
-            length_tokens: quote! { rems(4.) },
-            doc_string_suffix: "64px (4rem)",
+            length_tokens: quote! { px(377.) },
+            doc_string_suffix: "377px (fib 14)",
         },
         BoxStyleSuffix {
             suffix: "20",
-            length_tokens: quote! { rems(5.) },
-            doc_string_suffix: "80px (5rem)",
+            length_tokens: quote! { px(610.) },
+            doc_string_suffix: "610px (fib 15)",
         },
         BoxStyleSuffix {
             suffix: "24",
-            length_tokens: quote! { rems(6.) },
-            doc_string_suffix: "96px (6rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "32",
-            length_tokens: quote! { rems(8.) },
-            doc_string_suffix: "128px (8rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "40",
-            length_tokens: quote! { rems(10.) },
-            doc_string_suffix: "160px (10rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "48",
-            length_tokens: quote! { rems(12.) },
-            doc_string_suffix: "192px (12rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "56",
-            length_tokens: quote! { rems(14.) },
-            doc_string_suffix: "224px (14rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "64",
-            length_tokens: quote! { rems(16.) },
-            doc_string_suffix: "256px (16rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "72",
-            length_tokens: quote! { rems(18.) },
-            doc_string_suffix: "288px (18rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "80",
-            length_tokens: quote! { rems(20.) },
-            doc_string_suffix: "320px (20rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "96",
-            length_tokens: quote! { rems(24.) },
-            doc_string_suffix: "384px (24rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "112",
-            length_tokens: quote! { rems(28.) },
-            doc_string_suffix: "448px (28rem)",
-        },
-        BoxStyleSuffix {
-            suffix: "128",
-            length_tokens: quote! { rems(32.) },
-            doc_string_suffix: "512px (32rem)",
+            length_tokens: quote! { px(987.) },
+            doc_string_suffix: "987px (fib 16)",
         },
         BoxStyleSuffix {
             suffix: "auto",
